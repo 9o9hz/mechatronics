@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rotating-ultrasonic-scanner-analysis"
+version = "0.1.0"
+description = "Analysis tools for a rotating HC-SR04/IMU/encoder scanner"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.23,<2",
+  "pandas>=1.5",
+  "scipy>=1.9",
+  "matplotlib>=3.6",
+  "pyserial>=3.5",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+include = ["scanner_analysis*", "scanner_collect*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+

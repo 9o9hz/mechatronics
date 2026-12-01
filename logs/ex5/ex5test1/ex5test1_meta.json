@@ -1,0 +1,72 @@
+{
+  "test_id": "ex5test1",
+  "experiment": "ex5",
+  "command": "MOVE 0",
+  "conditions": {
+    "layout": "far_side",
+    "reference_m": 0.2,
+    "spacing_m": 0.11,
+    "configuration": "AB",
+    "pin_deg": 0,
+    "group_id": "far_side_D0.2_s0.11"
+  },
+  "cfg": {
+    "mode": "MOVE",
+    "PIN_DEG": 0,
+    "POS_MAX_RPM": 1.0,
+    "POS_ACCEL": 1400,
+    "POS_DECEL": 1400,
+    "SAMPLE_MS": 60,
+    "REST_MS": 2000,
+    "STATIC_MS": 10000,
+    "SETTLE_MS": 240,
+    "TAIL_MS": 400,
+    "SONAR_EVERY_N_FRAMES": 1,
+    "SOUND_SPEED_M_S": 343,
+    "ECHO_TIMEOUT_US": 30000,
+    "START_DEG": -60.0,
+    "END_DEG": 60.0,
+    "ARRIVE_TOL_DEG": 1.0,
+    "COUNTS_PER_REV": 2800.0
+  },
+  "run": {
+    "kind": "sweep",
+    "rows": 373,
+    "counts_per_rev": 2800.0,
+    "sign": 1,
+    "origin_angle_deg": -60.04286,
+    "origin_n": -467,
+    "cmd_us": 2056000,
+    "stop_us": 21919000,
+    "reached_us": 21422000,
+    "pos_max_rpm": 1.0,
+    "end_deg": 60.0,
+    "sonar_every_n_frames": 1,
+    "sound_speed_m_s": 343,
+    "min_range_cm": 0,
+    "max_range_cm": 514.5,
+    "completion": "ok"
+  },
+  "started_at": "2026-12-01T15:41:00.699578",
+  "ended_at": "2026-12-01T15:41:35.570105",
+  "port": "/dev/ttyACM0",
+  "warnings": [
+    "Line 62, gx: unit '��/s' differs from header unit '°/s'"
+  ],
+  "errors": [],
+  "status": "fault",
+  "rows": 373,
+  "quicklook": {
+    "rows": 373,
+    "echo_rate_pct": 99.73190348525469,
+    "mean_distance_m": 0.4531829838709677,
+    "gx_bias_dps": -4.811125714285714,
+    "gx_noise_dps": 0.1337301636590223,
+    "gy_bias_dps": -6.347428571428572,
+    "gy_noise_dps": 0.13836602475580012,
+    "gz_bias_dps": 0.5995657142857143,
+    "gz_noise_dps": 0.19444034612621083,
+    "gravity_g": 0.9956113952210268,
+    "accel_tilt_deg": 3.223626714511483
+  }
+}

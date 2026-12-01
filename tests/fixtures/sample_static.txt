@@ -1,0 +1,8 @@
+#CFG,mode=STATIC,POS_MAX_RPM=1.00000(rpm),POS_ACCEL=1400(count/s²),POS_DECEL=1400(count/s²),SAMPLE_MS=60(ms),REST_MS=2000(ms),STATIC_MS=10000(ms),SETTLE_MS=240(ms),TAIL_MS=400(ms),SONAR_EVERY_N_FRAMES=1(frame/ping),SOUND_SPEED_M_S=343(m/s),ECHO_TIMEOUT_US=30000(µs),START_DEG=-60.00000(°),END_DEG=60.00000(°),ARRIVE_TOL_DEG=1.00000(°),COUNTS_PER_REV=2800.00000(count/rev)
+time(ms),gx(°/s),gy(°/s),gz(°/s),ax(g),ay(g),az(g),N(count),echo_us(µs),echo_ok(0/1),distance(cm)
+0(ms),-0.5(°/s),-1.5(°/s),2.0(°/s),0.02(g),-0.01(g),1.05(g),0(count),2915(µs),1(0/1),49.992(cm)
+60(ms),-0.4(°/s),-1.6(°/s),2.1(°/s),0.02(g),-0.01(g),1.05(g),0(count),2916(µs),1(0/1),50.009(cm)
+#ERR,transient_test_marker
+120(ms),-0.5(°/s),-1.5(°/s),2.0(°/s),0.02(g),-0.01(g),1.05(g),0(count),,0(0/1),
+180(ms),-0.4(°/s),-1.6(°/s),2.1(°/s),0.02(g),-0.01(g),1.05(g),0(count),2915(µs),1(0/1),49.992(cm)
+#RUN,static,4(row),2800.0000(count/rev),1(sign),0.00000(°),0(count),,, ,0.0000(rpm),0.0000(°),1(frame/ping),343(m/s),0(cm),514.5000(cm),ok

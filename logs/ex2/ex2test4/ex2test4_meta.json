@@ -1,0 +1,22 @@
+{
+  "test_id": "ex2test4",
+  "experiment": "ex2",
+  "command": "MOVE 15",
+  "conditions": {
+    "pin_deg": 15
+  },
+  "cfg": {},
+  "run": null,
+  "started_at": "2026-12-01T15:35:16.053901",
+  "ended_at": "2026-12-01T15:35:25.913718",
+  "port": "/dev/ttyACM0",
+  "warnings": [
+    "데이터 행이 없습니다."
+  ],
+  "errors": [
+    "#FAULT,direction_or_limit"
+  ],
+  "status": "fault",
+  "rows": 0,
+  "quicklook": {}
+}

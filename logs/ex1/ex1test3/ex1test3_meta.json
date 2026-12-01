@@ -1,0 +1,23 @@
+{
+  "test_id": "ex1test3",
+  "experiment": "ex1",
+  "command": "MOVE 15",
+  "conditions": {
+    "pin_deg": 15,
+    "note": "주변물체 치움(반복)"
+  },
+  "cfg": {},
+  "run": null,
+  "started_at": "2026-12-01T15:28:01.128257",
+  "ended_at": "2026-12-01T15:28:04.587584",
+  "port": "/dev/ttyACM0",
+  "warnings": [
+    "데이터 행이 없습니다."
+  ],
+  "errors": [
+    "#FAULT,direction_or_limit"
+  ],
+  "status": "fault",
+  "rows": 0,
+  "quicklook": {}
+}

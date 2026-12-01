@@ -1,0 +1,72 @@
+{
+  "test_id": "ex3test7",
+  "experiment": "ex3",
+  "command": "STATIC",
+  "conditions": {
+    "reference_m": 0.3,
+    "pin_deg": 30,
+    "target": "plate",
+    "temperature_c": 20.0
+  },
+  "cfg": {
+    "mode": "STATIC",
+    "POS_MAX_RPM": 1.0,
+    "POS_ACCEL": 1400,
+    "POS_DECEL": 1400,
+    "SAMPLE_MS": 60,
+    "REST_MS": 2000,
+    "STATIC_MS": 10000,
+    "SETTLE_MS": 240,
+    "TAIL_MS": 400,
+    "SONAR_EVERY_N_FRAMES": 1,
+    "SOUND_SPEED_M_S": 343,
+    "ECHO_TIMEOUT_US": 30000,
+    "START_DEG": -60.0,
+    "END_DEG": 60.0,
+    "ARRIVE_TOL_DEG": 1.0,
+    "COUNTS_PER_REV": 2800.0
+  },
+  "run": {
+    "kind": "static",
+    "rows": 168,
+    "counts_per_rev": 2800.0,
+    "sign": 1,
+    "origin_angle_deg": -0.12857,
+    "origin_n": -1,
+    "cmd_us": null,
+    "stop_us": null,
+    "reached_us": null,
+    "pos_max_rpm": 0.0,
+    "end_deg": 0.0,
+    "sonar_every_n_frames": 1,
+    "sound_speed_m_s": 343,
+    "min_range_cm": 0,
+    "max_range_cm": 514.5,
+    "completion": "ok"
+  },
+  "started_at": "2026-12-01T15:12:19.576584",
+  "ended_at": "2026-12-01T15:12:35.380782",
+  "port": "/dev/ttyACM0",
+  "warnings": [
+    "Line 76, time: unit 'os' differs from header unit 'ms'"
+  ],
+  "errors": [],
+  "status": "ok",
+  "rows": 168,
+  "quicklook": {
+    "rows": 168,
+    "echo_rate_pct": 100.0,
+    "mean_distance_m": 0.17575089285714288,
+    "gx_bias_dps": -5.102322619047619,
+    "gx_noise_dps": 0.04538570391704458,
+    "gy_bias_dps": -6.41560892857143,
+    "gy_noise_dps": 0.04530643479215416,
+    "gz_bias_dps": 1.0445291666666665,
+    "gz_noise_dps": 0.041194160324133075,
+    "gravity_g": 0.9949296863588798,
+    "accel_tilt_deg": 19.15018622545322,
+    "mean_error_mm": -124.24910714285713,
+    "mae_mm": 124.24910714285713,
+    "error_sd_mm": 3.869537537603008
+  }
+}

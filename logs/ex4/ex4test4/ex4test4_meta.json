@@ -1,0 +1,71 @@
+{
+  "test_id": "ex4test4",
+  "experiment": "ex4",
+  "command": "STATIC",
+  "conditions": {
+    "bearing_deg": 20.0,
+    "reference_m": 0.15,
+    "tolerance_mm": 30.0,
+    "pin_deg": 0
+  },
+  "cfg": {
+    "mode": "STATIC",
+    "POS_MAX_RPM": 1.0,
+    "POS_ACCEL": 1400,
+    "POS_DECEL": 1400,
+    "SAMPLE_MS": 60,
+    "REST_MS": 2000,
+    "STATIC_MS": 10000,
+    "SETTLE_MS": 240,
+    "TAIL_MS": 400,
+    "SONAR_EVERY_N_FRAMES": 1,
+    "SOUND_SPEED_M_S": 343,
+    "ECHO_TIMEOUT_US": 30000,
+    "START_DEG": -60.0,
+    "END_DEG": 60.0,
+    "ARRIVE_TOL_DEG": 1.0,
+    "COUNTS_PER_REV": 2800.0
+  },
+  "run": {
+    "kind": "static",
+    "rows": 168,
+    "counts_per_rev": 2800.0,
+    "sign": 1,
+    "origin_angle_deg": 0.0,
+    "origin_n": 0,
+    "cmd_us": null,
+    "stop_us": null,
+    "reached_us": null,
+    "pos_max_rpm": 0.0,
+    "end_deg": 0.0,
+    "sonar_every_n_frames": 1,
+    "sound_speed_m_s": 343,
+    "min_range_cm": 0,
+    "max_range_cm": 514.5,
+    "completion": "ok"
+  },
+  "started_at": "2026-12-01T15:22:16.822379",
+  "ended_at": "2026-12-01T15:22:36.242476",
+  "port": "/dev/ttyACM0",
+  "warnings": [
+    "Non-numeric value for time: '9�23'",
+    "Line 160, time: non-numeric value '9�23'"
+  ],
+  "errors": [],
+  "status": "fault",
+  "rows": 168,
+  "quicklook": {
+    "rows": 168,
+    "echo_rate_pct": 100.0,
+    "mean_distance_m": 0.1759132738095238,
+    "gx_bias_dps": -4.814282035928143,
+    "gx_noise_dps": 0.057391628944807455,
+    "gy_bias_dps": -6.410375449101798,
+    "gy_noise_dps": 0.05970114372687598,
+    "gz_bias_dps": 0.5428125748502993,
+    "gz_noise_dps": 0.04829161689783555,
+    "gravity_g": 0.9987518646435627,
+    "accel_tilt_deg": 2.7382468842838317,
+    "detection_rate_pct": 96.42857142857143
+  }
+}

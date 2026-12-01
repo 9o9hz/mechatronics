@@ -1,0 +1,4 @@
+path,stage,pin_deg,rpm,run_number,reference_distance_m,bearing_deg,target_distance_m,target_range_m,separation_m,layout,separated,sensor_height_m,sensor_offset_m,temperature_c,target_width_m,notes
+data/2_distance/static_pin0_rpm0_d0.20_run1.txt,2,0,0,1,0.20,,,,,,,,,23,,front plate
+data/3_detection/static_pin0_rpm0_d0.60_a-10_run1.txt,3,0,0,1,,-10,0.60,,,,,,,,0.05,
+data/4_separation/move_pin0_rpm1_D0.6_s0.10_AB_run1.txt,4,0,1,1,,,0.60,0.60,0.10,side_by_side,1,,,,,
