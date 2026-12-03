@@ -1,0 +1,28 @@
+{
+  "test_id": "ex6test9",
+  "experiment": "ex6",
+  "command": "MOVE 0",
+  "conditions": {
+    "target": "can",
+    "d_front_m": 0.15,
+    "can_diameter_m": 0.066,
+    "can_height_m": 0.122,
+    "stack_count": 1,
+    "placement": 2,
+    "pin_deg": 0,
+    "note": ","
+  },
+  "cfg": {},
+  "run": null,
+  "started_at": "2026-12-03T15:28:34.726445",
+  "ended_at": "2026-12-03T15:28:49.074035",
+  "port": "/dev/ttyACM0",
+  "warnings": [
+    "#ERR,send_ZERO_first",
+    "데이터 행이 없습니다."
+  ],
+  "errors": [],
+  "status": "stopped",
+  "rows": 0,
+  "quicklook": {}
+}
