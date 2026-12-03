@@ -1,0 +1,29 @@
+{
+  "test_id": "ex6test16",
+  "experiment": "ex6",
+  "command": "MOVE 0",
+  "conditions": {
+    "target": "plate",
+    "d_front_m": 0.25,
+    "plate_width_m": 0.08,
+    "plate_height_m": 0.2,
+    "rotation_deg": 20.0,
+    "placement": 1,
+    "pin_deg": 0,
+    "note": "대충 20도임"
+  },
+  "cfg": {},
+  "run": null,
+  "started_at": "2026-12-03T15:51:20.886648",
+  "ended_at": "2026-12-03T15:51:23.621897",
+  "port": "/dev/ttyACM0",
+  "warnings": [
+    "데이터 행이 없습니다."
+  ],
+  "errors": [
+    "#FAULT,direction_or_limit"
+  ],
+  "status": "fault",
+  "rows": 0,
+  "quicklook": {}
+}
