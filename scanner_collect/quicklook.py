@@ -12,6 +12,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from scanner_analysis.ex6 import angular_size_deg, stand_angles, target_arc_metrics
+
+from .quality import quality_metrics
+
 
 def _trapz(values: np.ndarray, time_s: np.ndarray) -> np.ndarray:
     result = np.zeros(len(values), dtype=float)
@@ -45,6 +49,8 @@ def create_quicklook(
     run: dict[str, Any] | None,
     conditions: dict[str, Any],
     prefix: Path,
+    *,
+    corrupt_line_count: int = 0,
 ) -> tuple[dict[str, Any], list[str], list[str]]:
     metrics: dict[str, Any] = {}
     images: list[str] = []
@@ -56,6 +62,7 @@ def create_quicklook(
     echo = frame.get("echo_ok", pd.Series(0, index=frame.index)).eq(1)
     distance = frame.get("distance_cm", pd.Series(np.nan, index=frame.index)) / 100.0
     metrics["rows"] = int(len(frame))
+    metrics.update(quality_metrics(frame, corrupt_line_count))
     metrics["echo_rate_pct"] = float(100 * echo.mean())
     if echo.any():
         metrics["mean_distance_m"] = float(distance[echo].mean())
@@ -165,7 +172,58 @@ def create_quicklook(
         detected = echo & distance.sub(float(conditions["reference_m"])).abs().le(tolerance)
         metrics["detection_rate_pct"] = float(100 * detected.sum() / len(frame))
 
-    if "N_count" in frame and distance.notna().any():
+    if experiment == "ex6":
+        excluded: list[float] = []
+        d_front = conditions.get("d_front_m")
+        if conditions.get("target") in {"can", "plate"} and d_front is not None:
+            ex6_root = prefix.parent.parent
+            for meta_path in ex6_root.glob("ex6test*/ex6test*_meta.json"):
+                try:
+                    import json
+
+                    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+                    other = meta.get("conditions", {})
+                    if other.get("target") != "stand_only":
+                        continue
+                    if abs(float(other.get("d_front_m")) - float(d_front)) > 0.005:
+                        continue
+                    csv_path = meta_path.with_name(meta_path.name.replace("_meta.json", ".csv"))
+                    stand = pd.read_csv(csv_path)
+                    excluded.extend(stand_angles(stand, float(d_front), meta.get("run")).tolist())
+                except (OSError, ValueError, TypeError, KeyError):
+                    continue
+        if d_front is not None and conditions.get("target") != "none":
+            metrics.update(
+                target_arc_metrics(
+                    frame, conditions, run=run, excluded_angles_deg=excluded
+                )
+            )
+        else:
+            metrics["phi_deg"] = angular_size_deg(conditions)
+
+        if {"enc_deg", "distance_cm"}.issubset(frame):
+            valid = frame["enc_deg"].notna() & frame["distance_cm"].notna()
+            if valid.any():
+                fig, ax = plt.subplots(figsize=(9, 4.5))
+                ax.scatter(frame.loc[valid, "enc_deg"], frame.loc[valid, "distance_cm"] / 100, s=10)
+                if d_front is not None:
+                    ax.axhline(float(d_front), color="tab:red", linestyle="--", label="d_front")
+                start, end = metrics.get("target_start_deg"), metrics.get("target_end_deg")
+                if start is not None and end is not None:
+                    ax.axvspan(start, end, color="tab:orange", alpha=0.2, label="detected interval")
+                phi = metrics.get("phi_deg")
+                centre = metrics.get("center_deg", 0.0)
+                if phi is not None and np.isfinite(phi):
+                    ax.axvspan(centre - phi / 2, centre + phi / 2, color="tab:green", alpha=0.12,
+                               label="theoretical φ")
+                ax.set(xlabel="Encoder angle (deg)", ylabel="Distance (m)",
+                       title="Ex6 angle–range quick-look")
+                ax.grid(alpha=0.25)
+                ax.legend(fontsize=8)
+                fig.tight_layout()
+                _save(fig, prefix, "angle_range", images)
+
+    if experiment != "ex6" and "N_count" in frame and distance.notna().any():
         valid = echo & distance.notna() & frame["enc_deg"].notna()
         if valid.any():
             fig, ax = plt.subplots(figsize=(8, 4))

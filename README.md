@@ -1,5 +1,22 @@
 # 회전 초음파 스캐너 — 오늘 실험 빠른 시작
 
+## Ex6 빔폭·표적 형태 실험
+
+```bash
+python3 -m pip install -e '.[test]'
+python3 run.py ex6 --no-ros
+
+# 측정 완료 뒤 run 단위 반복 통계·모델 판정·ex4/ex5 재해석
+python3 -m scanner_analysis.stage_ex6
+
+# 교수님 노트북용(조건은 test_id, reference_m=d_front_m만 기록)
+python3 export_colab.py ex6
+```
+
+권장 12회 순서는 `none×1 → can 0.15/0.25/0.35 m 각각×2 → plate 0° 0.15/0.25/0.35 m 각각×1 → plate 20° 0.25 m×2`입니다. 모든 run은 핀각 0°와 원래 펌웨어의 `MOVE 0`(1 rpm)을 사용합니다. 캔/평판 치수는 같은 실행 세션에서 표적을 바꿔도 직전 입력값이 유지됩니다. 같은 거리의 `stand_only`를 먼저 측정해 두면 ex6 quick-look과 최종 분석에서 받침대 각도 구간을 자동 제외합니다.
+
+결과는 `logs/ex6/ex6testN/`, 최종 표·그림은 `results/ex6/`, 보고서는 `results/ex6_REPORT.md`에 저장됩니다. 펌웨어 `Project/Project.ino`와 루트 `Scanner_Analysis.ipynb`는 수정하지 않습니다.
+
 ```bash
 # 저장소 루트에서 설치
 python -m pip install -e '.[test]'
@@ -44,7 +61,8 @@ python export_colab.py ex3
 - ex5에서 `front_back`을 고르면 앞뒤 거리 차이 `offset_m`을 추가로 입력합니다.
 - 측정 중에는 경과시간, 행 수, 엔코더각, 거리, gz가 한 줄에 갱신됩니다.
 - `Ctrl+C`를 누르면 `STOP`을 보내고 받은 데이터까지 `status=stopped`로 저장합니다.
-- `#ERR` 또는 `#FAULT`가 오면 해당 test도 `status=fault`로 보존됩니다.
+- `#FAULT` 또는 firmware `#RUN,...,fault`이면 `status=fault`입니다. `#ERR`와 손상 행은 경고·품질 수치로 남기되, 최종 상태는 firmware `#RUN` 완료값을 따릅니다.
+- quick-look, meta, `logs/index.csv`에는 IMU 누락 행 수, 최대 IMU 공백(ms), 손상 행 수가 기록됩니다.
 
 ## ROS 2 토픽 확인
 
@@ -70,7 +88,7 @@ logs/
     └── ex3test1_*.png
 ```
 
-`*_raw.txt`는 `#CFG`부터 `#RUN`까지 저장되어 루트의 `Scanner_Analysis.ipynb`에서 그대로 읽을 수 있습니다. `Scanner_Analysis.ipynb`와 `Project.ino`는 수정하지 않습니다.
+`*_raw.txt`는 `#CFG`부터 `#RUN`까지 저장되어 루트의 `Scanner_Analysis.ipynb`에서 그대로 읽을 수 있습니다. `Scanner_Analysis.ipynb`와 `Project/Project.ino`는 수정하지 않습니다.
 
 ## 분석 패키지
 

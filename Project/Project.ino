@@ -22,7 +22,7 @@
 #include <string.h>
 
 // 조정 가능
-constexpr float POS_MAX_RPM = 1.0f;           // (rpm) 이동 중 최대 회전속도
+constexpr float POS_MAX_RPM = 0.5;           // (rpm) 이동 중 최대 회전속도
 constexpr uint32_t POS_ACCEL = 1400;           // (count/s²) 출발 가속도
 constexpr uint32_t POS_DECEL = 1400;           // (count/s²) 도착 감속도
 constexpr uint32_t SAMPLE_MS = 60;             // (ms) 기록 간격, 60~200

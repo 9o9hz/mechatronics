@@ -1,0 +1,29 @@
+{
+  "test_id": "ex6test7",
+  "experiment": "ex6",
+  "command": "MOVE 0",
+  "conditions": {
+    "target": "can",
+    "d_front_m": 0.15,
+    "can_diameter_m": 0.066,
+    "can_height_m": 0.122,
+    "stack_count": 1,
+    "placement": 1,
+    "pin_deg": 0,
+    "note": "rpm 0.5로 15cm 재측정"
+  },
+  "cfg": {},
+  "run": null,
+  "started_at": "2026-12-03T15:26:28.269568",
+  "ended_at": "2026-12-03T15:26:31.354807",
+  "port": "/dev/ttyACM0",
+  "warnings": [
+    "데이터 행이 없습니다."
+  ],
+  "errors": [
+    "#FAULT,direction_or_limit"
+  ],
+  "status": "fault",
+  "rows": 0,
+  "quicklook": {}
+}

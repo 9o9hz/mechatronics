@@ -8,7 +8,7 @@ from .serial_transport import SerialTransport
 from .session import CollectorSession
 
 
-EXPERIMENTS = ("ex1", "ex2", "ex3", "ex4", "ex5", "static", "free")
+EXPERIMENTS = ("ex1", "ex2", "ex3", "ex4", "ex5", "ex6", "static", "free")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -45,7 +45,8 @@ def main(argv: list[str] | None = None) -> int:
             if args.experiment in {"ex3", "ex4"}:
                 session.check_front()
             result, _ = session.capture(spec)
-            previous = dict(spec.conditions)
+            # Keep dimensions from other ex6 target types during this process.
+            previous.update(spec.conditions)
             choice = input("[Enter] 같은 조건 반복 / c 조건 변경 / q 종료: ").strip().lower()
             if choice == "q":
                 break

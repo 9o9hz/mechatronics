@@ -10,6 +10,7 @@ from .models import TestSpec
 PIN_ANGLES = (60, 45, 30, 15, 0, -15, -30)
 LAYOUTS = ("near_side", "far_side", "front_back")
 CONFIGURATIONS = ("A", "B", "AB")
+EX6_TARGETS = ("can", "plate", "stand_only", "none")
 
 
 def _positive_float(text: str) -> float:
@@ -22,6 +23,13 @@ def _positive_float(text: str) -> float:
 def _nonnegative_float(text: str) -> float:
     value = float(text)
     if value < 0:
+        raise ValueError
+    return value
+
+
+def _positive_int(text: str) -> int:
+    value = int(text)
+    if value <= 0:
         raise ValueError
     return value
 
@@ -98,6 +106,43 @@ def prompt_spec(experiment: str, previous: dict[str, Any] | None = None) -> Test
             group_id += f"_offset{conditions['offset_m']:g}"
         conditions["group_id"] = group_id
         return TestSpec(experiment, "MOVE", f"MOVE {conditions['pin_deg']}", conditions)
+    if experiment == "ex6":
+        conditions["target"] = _ask(
+            "표적", "target", previous, default="can", allowed=EX6_TARGETS
+        )
+        if conditions["target"] != "none":
+            conditions["d_front_m"] = _ask(
+                "센서 앞면~표적 앞면 거리 d_front (m)",
+                "d_front_m", previous, _positive_float, default=0.25,
+            )
+        if conditions["target"] == "can":
+            conditions["can_diameter_m"] = _ask(
+                "캔 지름 (m)", "can_diameter_m", previous, _positive_float, default=0.066
+            )
+            conditions["can_height_m"] = _ask(
+                "캔 높이 (m)", "can_height_m", previous, _positive_float, default=0.122
+            )
+            conditions["stack_count"] = _ask(
+                "쌓은 캔 수", "stack_count", previous, _positive_int, default=1
+            )
+        elif conditions["target"] == "plate":
+            conditions["plate_width_m"] = _ask(
+                "평판 폭 (m)", "plate_width_m", previous, _positive_float, default=0.20
+            )
+            conditions["plate_height_m"] = _ask(
+                "평판 높이 (m)", "plate_height_m", previous, _positive_float, default=0.20
+            )
+            conditions["rotation_deg"] = _ask(
+                "평판 회전각 (°, 0=정면)", "rotation_deg", previous, float, default=0.0
+            )
+        conditions["placement"] = _ask(
+            "배치 반복 번호", "placement", previous, _positive_int, default=1
+        )
+        conditions["pin_deg"] = _ask(
+            "핀각 (ex6는 수평 0°)", "pin_deg", previous, int, default=0, allowed=(0,)
+        )
+        conditions["note"] = _ask("메모", "note", previous, default="")
+        return TestSpec(experiment, "MOVE", "MOVE 0", conditions)
     if experiment == "static":
         conditions["pin_deg"] = _pin(previous)
         conditions["note"] = _ask("메모", "note", previous, default="")

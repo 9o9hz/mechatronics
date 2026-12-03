@@ -6,7 +6,7 @@ from scanner_collect.exporter import export_colab
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="교수님 Scanner_Analysis.ipynb 입력 내보내기")
-    parser.add_argument("selection", choices=["ex1", "ex2", "ex3", "ex4", "ex5", "all"])
+    parser.add_argument("selection", choices=["ex1", "ex2", "ex3", "ex4", "ex5", "ex6", "all"])
     parser.add_argument("--logs-dir", default="logs")
     parser.add_argument("--output-dir", default="colab")
     args = parser.parse_args()

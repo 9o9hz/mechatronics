@@ -123,7 +123,7 @@ def test_static_session_sends_info_and_saves(monkeypatch, tmp_path: Path):
     assert result.raw_lines[-1].startswith("#RUN")
 
 
-def test_damaged_numeric_token_is_fault(tmp_path: Path):
+def test_damaged_numeric_token_is_dropped_but_run_remains_ok(tmp_path: Path):
     log_root = tmp_path / "logs"
     test_id, test_dir = reserve_test(log_root, "ex3")
     lines = [line for line in FIXTURE.read_text(encoding="utf-8").splitlines() if not line.startswith("#ERR")]
@@ -131,9 +131,24 @@ def test_damaged_numeric_token_is_fault(tmp_path: Path):
     result = CaptureResult(
         test_id, "ex3", test_dir, "STATIC", {"reference_m": 0.5, "pin_deg": 0}, raw_lines=lines
     )
+    saved = save_capture(result, port="TEST", log_root=log_root)
+    assert result.status == "ok"
+    assert len(saved["frame"]) == 3
+    assert saved["metrics"]["corrupt_line_count"] == 1
+    assert any("non-numeric" in warning for warning in result.warnings)
+
+
+def test_fault_event_overrides_ok_run(tmp_path: Path):
+    log_root = tmp_path / "logs"
+    test_id, test_dir = reserve_test(log_root, "ex3")
+    lines = FIXTURE.read_text(encoding="utf-8").splitlines()
+    lines.insert(-1, "#FAULT,test_fault")
+    result = CaptureResult(
+        test_id, "ex3", test_dir, "STATIC", {"reference_m": 0.5, "pin_deg": 0},
+        raw_lines=lines,
+    )
     save_capture(result, port="TEST", log_root=log_root)
     assert result.status == "fault"
-    assert any("non-numeric" in warning for warning in result.warnings)
 
 
 def test_front_back_prompts_for_offset(monkeypatch):
@@ -142,4 +157,33 @@ def test_front_back_prompts_for_offset(monkeypatch):
     spec = prompt_spec("ex5")
     assert spec.conditions["offset_m"] == 0.2
     assert spec.conditions["group_id"] == "front_back_D0.6_s0.1_offset0.2"
+
+
+def test_ex6_can_preset(monkeypatch):
+    answers = iter(["can", "0.25", "", "", "2", "3", "", "memo"])
+    monkeypatch.setattr("builtins.input", lambda prompt="": next(answers))
+    spec = prompt_spec("ex6")
+    assert spec.command == "MOVE 0"
+    assert spec.conditions["can_diameter_m"] == 0.066
+    assert spec.conditions["stack_count"] == 2
+    assert spec.conditions["placement"] == 3
+
+
+def test_ex6_colab_run_info_contains_only_reference(tmp_path: Path):
+    log_root = tmp_path / "logs"
+    test_id, test_dir = reserve_test(log_root, "ex6")
+    lines = [line for line in FIXTURE.read_text(encoding="utf-8").splitlines()
+             if not line.startswith("#ERR")]
+    result = CaptureResult(
+        test_id, "ex6", test_dir, "MOVE 0",
+        {"target": "can", "d_front_m": 0.25, "can_diameter_m": 0.066,
+         "placement": 1, "pin_deg": 0},
+        raw_lines=lines,
+    )
+    save_capture(result, port="TEST", log_root=log_root)
+    _, info_path, count = export_colab("ex6", log_root=log_root, output_root=tmp_path / "colab")
+    info = info_path.read_text(encoding="utf-8")
+    assert count == 1
+    assert "'reference_m': 0.25" in info
+    assert "target" not in info and "placement" not in info
 

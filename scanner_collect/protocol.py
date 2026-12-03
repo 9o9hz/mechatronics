@@ -34,6 +34,7 @@ class LiveProtocol:
         self.units: dict[str, str] = {}
         self.expect_header = False
         self.warnings: list[str] = []
+        self.corrupt_line_count = 0
 
     def feed(self, raw: str) -> ProtocolMessage:
         line = raw.strip().lstrip("\ufeff")
@@ -52,8 +53,9 @@ class LiveProtocol:
             return ProtocolMessage("header", raw, {"columns": self.columns, "units": self.units})
         if self.columns and "," in line:
             try:
-                return ProtocolMessage("row", raw, parse_data_line(line, self.columns))
+                return ProtocolMessage("row", raw, parse_data_line(line, self.columns, self.units))
             except ValueError as exc:
                 self.warnings.append(str(exc))
+                self.corrupt_line_count += 1
         return ProtocolMessage("text", raw, line)
 

@@ -147,7 +147,11 @@ def parse_run_line(line: str, warnings: list[str] | None = None) -> dict[str, An
     return _parse_run(line, warnings if warnings is not None else [])
 
 
-def parse_data_line(line: str, columns: list[str]) -> dict[str, float]:
+def parse_data_line(
+    line: str,
+    columns: list[str],
+    units: dict[str, str] | None = None,
+) -> dict[str, float]:
     """Parse one unit-bearing data row, preserving blanks as NaN."""
 
     tokens = _split_csv(line)
@@ -155,7 +159,11 @@ def parse_data_line(line: str, columns: list[str]) -> dict[str, float]:
         raise ValueError(f"{len(tokens)} values for {len(columns)} columns")
     result: dict[str, float] = {}
     for column, token in zip(columns, tokens):
-        value, _ = split_value_unit(token)
+        value, unit = split_value_unit(token)
+        if value is not None and units and column in units and unit != units[column]:
+            raise ValueError(
+                f"Unexpected unit for {column}: {unit!r}; expected {units[column]!r}"
+            )
         if value is None:
             result[column] = np.nan
         elif isinstance(value, (int, float, np.number)):
@@ -169,8 +177,9 @@ def parse_log(path: str | Path) -> tuple[dict[str, Any], pd.DataFrame, dict[str,
     """Parse one firmware log.
 
     The parser accepts MOVE/STATIC and the IMU, ENCODER and HC single-sensor
-    modes. Blank numeric fields become ``NaN``. A malformed data row is retained
-    when possible and noted in ``cfg["_warnings"]``.
+    modes. Blank numeric fields become ``NaN``. A malformed data row is dropped
+    as a whole and noted in ``cfg["_warnings"]``.  This keeps partially damaged
+    serial lines from looking like valid measurements.
     """
 
     path = Path(path)
@@ -180,6 +189,7 @@ def parse_log(path: str | Path) -> tuple[dict[str, Any], pd.DataFrame, dict[str,
     columns: list[str] | None = None
     column_units: dict[str, str] = {}
     rows: list[list[float]] = []
+    corrupt_line_numbers: list[int] = []
 
     with path.open("r", encoding="utf-8-sig", errors="replace") as stream:
         for line_no, raw_line in enumerate(stream, 1):
@@ -206,23 +216,29 @@ def parse_log(path: str | Path) -> tuple[dict[str, Any], pd.DataFrame, dict[str,
                 warnings.append(
                     f"Line {line_no}: {len(tokens)} values for {len(columns)} columns"
                 )
-                tokens = (tokens + [""] * len(columns))[: len(columns)]
+                corrupt_line_numbers.append(line_no)
+                continue
             parsed_row: list[float] = []
+            corrupt = False
             for column, token in zip(columns, tokens):
                 value, unit = split_value_unit(token)
-                if unit is not None and column in column_units and unit != column_units[column]:
+                if value is not None and column in column_units and unit != column_units[column]:
                     warnings.append(
                         f"Line {line_no}, {column}: unit {unit!r} differs from header "
                         f"unit {column_units[column]!r}"
                     )
+                    corrupt = True
                 if value is None:
                     parsed_row.append(np.nan)
                 elif isinstance(value, (int, float, np.number)):
                     parsed_row.append(float(value))
                 else:
                     warnings.append(f"Line {line_no}, {column}: non-numeric value {value!r}")
-                    parsed_row.append(np.nan)
-            rows.append(parsed_row)
+                    corrupt = True
+            if corrupt:
+                corrupt_line_numbers.append(line_no)
+            else:
+                rows.append(parsed_row)
 
     if columns is None:
         warnings.append("No tabular header found")
@@ -232,5 +248,7 @@ def parse_log(path: str | Path) -> tuple[dict[str, Any], pd.DataFrame, dict[str,
         df.attrs["units"] = column_units
         df.attrs["source"] = str(path)
         df.attrs["warnings"] = warnings
+    cfg["_corrupt_line_numbers"] = sorted(set(corrupt_line_numbers))
+    cfg["_corrupt_line_count"] = len(cfg["_corrupt_line_numbers"])
     return cfg, df, run
 

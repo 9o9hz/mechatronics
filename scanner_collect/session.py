@@ -176,10 +176,12 @@ class CollectorSession:
                     elif message.kind == "event":
                         if line.startswith(("#ERR", "#FAULT")):
                             print(f"\n\n*** {line} ***\n")
-                            result.errors.append(line)
-                            result.status = "fault"
                             if line.startswith("#FAULT"):
+                                result.errors.append(line)
+                                result.status = "fault"
                                 self.zeroed = False
+                            else:
+                                result.warnings.append(line)
                     self._progress(started, len(result.rows), latest)
 
                 if mode in {"MOVE", "STATIC"}:
@@ -243,7 +245,7 @@ class CollectorSession:
             print()
         result.ended_at = datetime.now()
         result.warnings.extend(protocol.warnings)
-        if result.run and result.status == "ok":
+        if result.run and not any(line.startswith("#FAULT") for line in result.raw_lines):
             completion = str(result.run.get("completion", ""))
             result.status = completion if completion in {"ok", "fault", "stopped"} else "fault"
         saved = save_capture(result, port=str(self.transport.port), log_root=self.log_root)
